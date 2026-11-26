@@ -1,21 +1,13 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import ListaCategorias from './components/ListaCategorias';
-import CatalogoProductos from './components/CatalogoProductos'; // <--- Importo el catálogo
+import CatalogoProductos from './components/CatalogoProductos';
+import Carrito from './components/Carrito'; // <--- Importamos nuevo componente independiente
 import './App.css';
 
-// Componente para la pagina de inicio (Home) que ya tenia
 const Home = () => (
   <div style={{ padding: '2rem' }}>
     <h2>Bienvenido a la Tienda</h2>
     <ListaCategorias />
-  </div>
-);
-
-// Componente para el carrito
-const Carrito = () => (
-  <div style={{ padding: '2rem' }}>
-    <h2>Carrito de Compras</h2>
-    <p>Tus prendas seleccionadas aparecerán aquí.</p>
   </div>
 );
 
@@ -34,8 +26,8 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/catalogo" element={<CatalogoProductos />} /> {/* <--- Usamos el componente aquí */}
-        <Route path="/carrito" element={<Carrito />} />
+        <Route path="/catalogo" element={<CatalogoProductos />} />
+        <Route path="/carrito" element={<Carrito />} /> {/* <--- Lo cargamos aquí de forma limpia */}
       </Routes>
     </BrowserRouter>
   );
