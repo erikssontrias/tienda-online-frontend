@@ -1,36 +1,44 @@
-/**
- * Componente: ListaCategorias
- * Propósito: Actúa como puente entre el backend (Spring Boot) y la interfaz visual.
- * Consulta la API (/api/categorias) al cargar la página, obtiene los registros 
- *           de la base de datos MySQL y los renderiza como una lista en pantalla.
- */
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 
-import { useEffect, useState } from 'react';
-import api from '../services/api';
-
-function ListaCategorias() {
+const ListaCategorias = () => {
   const [categorias, setCategorias] = useState([]);
+  const [cargando, setCargando] = useState(true);
 
   useEffect(() => {
-    api.get('/api/categorias')
-      .then((respuesta) => {
-        setCategorias(respuesta.data);
+    // Petición al endpoint de categorías de tu backend en Spring Boot
+    fetch('http://localhost:8080/api/categorias')
+      .then((res) => res.json())
+      .then((data) => {
+        setCategorias(data);
+        setCargando(false);
       })
-      .catch((error) => {
-        console.error('Error al cargar las categorías:', error);
+      .catch((err) => {
+        console.error('Error cargando categorías:', err);
+        setCargando(false);
       });
   }, []);
 
+  if (cargando) return <p>Cargando categorías...</p>;
+
   return (
-    <div>
-      <h2>Categorías de KULT STUDIO</h2>
-      <ul>
-        {categorias.map((categoria) => (
-          <li key={categoria.idCategoria || categoria.id}>{categoria.nombre}</li>
+    <div style={{ marginTop: '1rem' }}>
+      <h3 style={{ marginBottom: '1rem' }}>Categorías de KULT STUDIO</h3>
+      <ul style={{ listStyleType: 'disc', paddingLeft: '20px' }}>
+        {categorias.map((cat) => (
+          <li key={cat.idCategoria} style={{ margin: '0.5rem 0' }}>
+            {/* Convertimos cada categoría en un enlace directo al catálogo con filtro */}
+            <Link 
+              to={`/catalogo?categoria=${encodeURIComponent(cat.nombre)}`}
+              style={{ color: '#111', textDecoration: 'none', fontWeight: '500' }}
+            >
+              {cat.nombre}
+            </Link>
+          </li>
         ))}
       </ul>
     </div>
   );
-}
+};
 
 export default ListaCategorias;
