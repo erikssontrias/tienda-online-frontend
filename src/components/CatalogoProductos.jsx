@@ -48,7 +48,7 @@ const CatalogoProductos = () => {
       producto.sku.toLowerCase().includes(busqueda.toLowerCase());
 
     const coincideCategoria = categoriaSeleccionada 
-      ? producto.categoria && producto.categoria.nombre.toLowerCase() === categoriaSeleccionada.toLowerCase()
+      ? producto.categoriaNombre && producto.categoriaNombre.toLowerCase() === categoriaSeleccionada.toLowerCase()
       : true;
 
     return coincideBusqueda && coincideCategoria;
@@ -105,22 +105,22 @@ const CatalogoProductos = () => {
               justifyContent: 'space-between',
               overflow: 'hidden'
             }}>
-              {/* Imagen del producto */}
-              <div style={{ width: '100%', height: '300px', background: '#f5f5f5' }}>
+              <Link to={`/producto/${producto.idProducto}`} style={{ display: 'block', width: '100%', height: '300px', background: '#f5f5f5' }}>
                 <img 
                   src={producto.imagen || 'https://via.placeholder.com/300x300?text=KULT+STUDIO'} 
                   alt={producto.nombre} 
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
-              </div>
+              </Link>
 
-              {/* Información de la prenda */}
               <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between' }}>
                 <div>
                   <span style={{ fontSize: '0.75rem', color: '#888', textTransform: 'uppercase', letterSpacing: '1px' }}>
                     SKU: {producto.sku}
                   </span>
-                  <h3 style={{ margin: '0.5rem 0', fontSize: '1.2rem' }}>{producto.nombre}</h3>
+                  <Link to={`/producto/${producto.idProducto}`} style={{ textDecoration: 'none', color: '#111' }}>
+                    <h3 style={{ margin: '0.5rem 0', fontSize: '1.2rem' }}>{producto.nombre}</h3>
+                  </Link>
                   <p style={{ color: '#555', fontSize: '0.9rem', minHeight: '40px' }}>{producto.descripcion}</p>
                   <div style={{ fontWeight: 'bold', fontSize: '1.1rem', color: '#111', margin: '1rem 0' }}>
                     ${producto.precio} COP
@@ -128,7 +128,7 @@ const CatalogoProductos = () => {
                 </div>
 
                 <div>
-                  {producto.categoria && (
+                  {producto.categoriaNombre && (
                     <span style={{ 
                       display: 'inline-block', 
                       background: '#f0f0f0', 
@@ -138,25 +138,45 @@ const CatalogoProductos = () => {
                       color: '#333',
                       marginBottom: '1rem'
                     }}>
-                      {producto.categoria.nombre}
+                      {producto.categoriaNombre}
                     </span>
                   )}
                   
-                  <button
-                    onClick={() => agregarAlCarrito(producto)}
-                    style={{
-                      width: '100%',
-                      background: '#111',
-                      color: '#fff',
-                      border: 'none',
-                      padding: '0.8rem',
-                      borderRadius: '4px',
-                      fontWeight: 'bold',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    COMPRAR AHORA
-                  </button>
+                  <div style={{ display: 'flex', gap: '0.5rem' }}>
+                    <Link
+                      to={`/producto/${producto.idProducto}`}
+                      style={{
+                        flex: 1,
+                        textAlign: 'center',
+                        border: '1px solid #111',
+                        color: '#111',
+                        textDecoration: 'none',
+                        padding: '0.8rem 0.5rem',
+                        borderRadius: '4px',
+                        fontWeight: 'bold',
+                        fontSize: '0.85rem'
+                      }}
+                    >
+                      VER DETALLE
+                    </Link>
+
+                    <button
+                      onClick={() => agregarAlCarrito(producto)}
+                      style={{
+                        flex: 1,
+                        background: '#111',
+                        color: '#fff',
+                        border: 'none',
+                        padding: '0.8rem 0.5rem',
+                        borderRadius: '4px',
+                        fontWeight: 'bold',
+                        fontSize: '0.85rem',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      + CARRITO
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

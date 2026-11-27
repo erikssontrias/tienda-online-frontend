@@ -22,6 +22,42 @@ const Carrito = () => {
   const costoEnvio = carrito.length > 0 ? 12000 : 0; // Costo de envío según tu base de datos
   const total = calcularSubtotal() + costoEnvio;
 
+  const finalizarCompra = async () => {
+    if (carrito.length === 0) return;
+
+    const pedidoData = {
+      idUsuario: 1, // ID fijo temporal mientras implementamos login
+      total: total,
+      items: carrito.map(item => ({
+        idProducto: item.idProducto,
+        cantidad: item.cantidad,
+        precioUnitario: item.precio
+      }))
+    };
+
+    try {
+      const response = await fetch('http://localhost:8080/api/pedidos', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(pedidoData)
+      });
+
+      if (!response.ok) {
+        throw new Error('Error al registrar el pedido en el servidor');
+      }
+
+      const resultado = await response.json();
+      alert(`¡Pedido #${resultado.idPedido || 'exitoso'} 🚀`);
+      
+      localStorage.removeItem('kult_carrito');
+      setCarrito([]);
+    } catch (error) {
+      alert('Hubo un error al procesar la compra: ' + error.message);
+    }
+  };
+
   return (
     <div style={{ padding: '2rem', maxWidth: '900px', margin: '0 auto' }}>
       <h2>Carrito de Compras 🛒</h2>
@@ -86,7 +122,7 @@ const Carrito = () => {
             </div>
 
             <button 
-              onClick={() => { alert('¡Pedido realizado con éxito!'); localStorage.removeItem('kult_carrito'); setCarrito([]); }}
+              onClick={finalizarCompra}
               style={{
                 width: '100%',
                 background: '#111',

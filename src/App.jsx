@@ -2,7 +2,9 @@ import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import ListaCategorias from './components/ListaCategorias';
 import CatalogoProductos from './components/CatalogoProductos';
 import Carrito from './components/Carrito'; // <--- Importamos nuevo componente independiente
+import DetalleProducto from './components/DetalleProducto';
 import './App.css';
+
 
 const Home = () => (
   <div style={{ padding: '2rem' }}>
@@ -27,7 +29,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/catalogo" element={<CatalogoProductos />} />
-        <Route path="/carrito" element={<Carrito />} /> {/* <--- Lo cargamos aquí de forma limpia */}
+        <Route path="/producto/:id" element={<DetalleProducto />} />
+         <Route path="/carrito" element={<Carrito />} /> {/* <--- Lo cargamos aquí de forma limpia */}
       </Routes>
     </BrowserRouter>
   );
