@@ -44,11 +44,18 @@ const DetalleProducto = () => {
   if (error) return <div style={{ padding: '2rem', color: 'red' }}>Error: {error}</div>;
   if (!producto) return <div style={{ padding: '2rem' }}>Prenda no encontrada</div>;
 
+  const imagenProducto = producto.imagen
+    ? (/^(https?:)?\/\//i.test(producto.imagen)
+        ? producto.imagen
+        : `/${producto.imagen.replace(/^\/+/, '')}`)
+    : '/img/prod-main.jpg';
+
   return (
     <div style={{ padding: '2rem', maxWidth: '1000px', margin: '0 auto', display: 'flex', gap: '3rem', flexWrap: 'wrap' }}>
       <div style={{ flex: '1 1 400px', background: '#f5f5f5', borderRadius: '8px', overflow: 'hidden', height: '450px' }}>
         <img 
-          src={producto.imagen || 'https://via.placeholder.com/400x450?text=KULT+STUDIO'} 
+          src={imagenProducto}
+          onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/img/prod-main.jpg'; }}
           alt={producto.nombre} 
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
