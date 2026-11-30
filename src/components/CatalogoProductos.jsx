@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
+import { apiUrl } from '../config/api.js';
 
 const CatalogoProductos = () => {
   const [productos, setProductos] = useState([]);
@@ -11,7 +12,7 @@ const CatalogoProductos = () => {
   const categoriaSeleccionada = searchParams.get('categoria');
 
   useEffect(() => {
-    fetch('http://localhost:8080/api/productos')
+    fetch(apiUrl('/api/productos'))
       .then((response) => {
         if (!response.ok) {
           throw new Error('No se pudo conectar con el servidor backend');

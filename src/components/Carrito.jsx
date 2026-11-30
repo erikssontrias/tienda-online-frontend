@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { apiUrl } from '../config/api.js';
 
 const Carrito = () => {
   const [carrito, setCarrito] = useState([]);
@@ -36,7 +37,7 @@ const Carrito = () => {
     };
 
     try {
-      const response = await fetch('http://localhost:8080/api/pedidos', {
+      const response = await fetch(apiUrl('/api/pedidos'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

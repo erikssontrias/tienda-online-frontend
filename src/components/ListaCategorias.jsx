@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { apiUrl } from '../config/api.js';
 
 const ListaCategorias = () => {
   const [categorias, setCategorias] = useState([]);
@@ -7,7 +8,7 @@ const ListaCategorias = () => {
 
   useEffect(() => {
     // Petición al endpoint de categorías de tu backend en Spring Boot
-    fetch('http://localhost:8080/api/categorias')
+    fetch(apiUrl('/api/categorias'))
       .then((res) => res.json())
       .then((data) => {
         setCategorias(data);

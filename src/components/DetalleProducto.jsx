@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { apiUrl } from '../config/api.js';
 
 const DetalleProducto = () => {
   const { id } = useParams();
@@ -9,7 +10,7 @@ const DetalleProducto = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:8080/api/productos/${id}`)
+    fetch(apiUrl(`/api/productos/${id}`))
       .then((res) => {
         if (!res.ok) throw new Error('No se pudo cargar el detalle del producto');
         return res.json();
