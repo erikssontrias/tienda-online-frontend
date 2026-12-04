@@ -98,8 +98,8 @@ function AdminProductos() {
   return (
     <main className="admin-page">
       <div className="admin-heading">
-        <div><p className="admin-kicker">KULT STUDIO · HERRAMIENTA DE DEMOSTRACIÓN</p><h1>Administrar productos</h1>
-          <p>Las acciones se envían a la API y se guardan en MySQL.</p></div>
+        <div><h1>Administrar productos</h1>
+        </div>
         <button className="admin-refresh" onClick={cargarDatos} disabled={cargando}>Actualizar lista</button>
       </div>
       {mensaje && <p className="admin-message" role="status">{mensaje}</p>}
