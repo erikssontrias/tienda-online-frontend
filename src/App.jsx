@@ -4,6 +4,7 @@ import CatalogoProductos from './components/CatalogoProductos';
 import Carrito from './components/Carrito';
 import DetalleProducto from './components/DetalleProducto';
 import Hero from './components/Hero';
+import AdminProductos from './components/AdminProductos';
 import './App.css';
 
 const Home = () => (
@@ -149,6 +150,12 @@ function App() {
           Catálogo
         </Link>
         <Link
+          to="/admin/productos"
+          style={{ color: '#a1a1aa', textDecoration: 'none', fontSize: '0.85rem' }}
+        >
+          Administración
+        </Link>
+        <Link
           to="/carrito"
           style={{
             color: '#a3e635',
@@ -167,6 +174,7 @@ function App() {
         <Route path="/catalogo" element={<CatalogoProductos />} />
         <Route path="/producto/:id" element={<DetalleProducto />} />
         <Route path="/carrito" element={<Carrito />} />
+        <Route path="/admin/productos" element={<AdminProductos />} />
       </Routes>
     </BrowserRouter>
   );
